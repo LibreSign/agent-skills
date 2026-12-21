@@ -98,6 +98,26 @@ class PackageTests(unittest.TestCase):
         self.assertIn("expressly authorize", text)
         self.assertIn("Recheck the target SHA and line anchors", text)
 
+    def test_review_queue_acts_only_under_an_authorized_policy(self):
+        skill_dir = ROOT / "skills/review-open-pull-requests-queue"
+        text = (skill_dir / "SKILL.md").read_text()
+        self.assertIn("Restate the decision policy", text)
+        self.assertIn("one pull request at a time", text)
+        self.assertIn("publishes only what the authorized policy covers", text)
+        self.assertIn("Do not merge, close or reopen pull requests", text)
+        self.assertIn("Recheck the target SHA and line anchors", text)
+        self.assertIn("../../references/git-commits.md", text)
+        self.assertIn("../review-pull-request/SKILL.md", text)
+        policy = (skill_dir / "references/decision-policy.md").read_text()
+        self.assertIn("organization membership", policy)
+        self.assertIn("never covered by the policy", policy)
+        environment = (skill_dir / "references/environment-safety.md").read_text()
+        self.assertIn("git worktree prune", environment)
+        self.assertIn("blocked", environment)
+        catalog = (ROOT / "references/skill-catalog.md").read_text()
+        self.assertIn("review-open-pull-requests-queue", catalog)
+        self.assertTrue((ROOT / "evaluations/review-open-pull-requests-queue.md").is_file())
+
     def test_issue_planning_separates_drafts_from_publication(self):
         text = (ROOT / "skills/create-issues-and-epics/SKILL.md").read_text()
         self.assertIn("Do not perform it during investigation", text)
