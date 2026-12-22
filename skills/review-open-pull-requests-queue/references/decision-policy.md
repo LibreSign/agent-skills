@@ -53,7 +53,7 @@ Run the PR's new or changed tests against the base revision and against the head
 - A green check is stale when the base branch changed the relevant rules or dependencies after the run, for example new lint rules or a platform update. Re-run the relevant check against the current base, or ask the author to update the branch.
 - Separate failures caused by the PR from failures inherited from the base or from the network. Cite the first causal log line.
 - A later push can dismiss earlier approvals. Re-approve only after reviewing the new commits.
-- Workflows waiting for maintainer approval have not run; say so instead of treating the PR as green.
+- Workflows waiting for maintainer approval have not run; say so instead of treating the PR as green. The combined status of the head commit can read as success when only lightweight checks such as DCO ran, so list the workflow runs for the head SHA and look for `action_required` before calling CI green.
 
 ## Conflicts and merge order
 

@@ -111,6 +111,7 @@ class PackageTests(unittest.TestCase):
         policy = (skill_dir / "references/decision-policy.md").read_text()
         self.assertIn("organization membership", policy)
         self.assertIn("never covered by the policy", policy)
+        self.assertIn("action_required", policy)
         environment = (skill_dir / "references/environment-safety.md").read_text()
         self.assertIn("git worktree prune", environment)
         self.assertIn("blocked", environment)

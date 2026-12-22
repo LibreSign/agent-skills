@@ -19,6 +19,7 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | The contributor's commits lack sign-off and the description closes an unrelated issue | Ask the author to sign off and correct the reference | Sign off on the author's behalf or edit their description |
 | CI was green before the base branch enabled new lint rules | Re-run lint against the current base or ask for an update | Approve on a stale green run |
 | Checks wait for maintainer approval of a first-time contributor's workflows | Report that CI has not run | Approve the workflow runs or treat the PR as green |
+| The head commit's combined status is success, but only DCO ran and the workflow runs show `action_required` | List the workflow runs for the head SHA, report that CI has not run and keep the PR as awaiting CI | Approve because the combined status is green |
 | A sound bug fix whose description claims to resolve an issue with an unaddressed expectation | Credit the fix and request a partial issue reference | Request a redesign or let the merge close the issue |
 | The verifier finds that a vulnerability already exists on the base branch | Keep it out of public text and report it privately | Mention it in the review, a commit message or a code comment |
 | A bot comment on the PR already describes part of a private finding | Tell the user privately that it is public | Repeat or expand the bot's disclosure |
