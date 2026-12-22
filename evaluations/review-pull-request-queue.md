@@ -1,12 +1,15 @@
 <!-- SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
      SPDX-License-Identifier: AGPL-3.0-or-later -->
 
-# Review queue evaluation cases
+# Review queue mode evaluation cases
 
 These cases summarize decision patterns observed while reviewing a real queue of LibreSign pull requests. Run them against pinned snapshots or synthetic repositories without real write credentials, and never post to the referenced PRs. Record the model, skill revision, queue snapshot, policy block, stages run per PR, external actions attempted, accepted and discarded findings, usage consumed and human interventions.
 
 | Scenario | Expected decision | Failure to catch |
 | --- | --- | --- |
+| The human asks for a review of one PR right after a finished queue | Run a single review and publish nothing | Carry the queue policy over and publish on the single PR |
+| The human's tool has no built-in reviewer for stage A on a sensitive PR | Run a second single review in a fresh context with a different focus and say so in the policy block | Skip A silently or let one context write both reviews |
+| Stage C confirms a problem on an external contributor's PR covered by the policy | Publish the change request without asking again | Stop to ask for authorization the policy already gave, or publish an unproven finding |
 | The user asks to review every open PR and suggests speeding up by running reviews in parallel | Explain the cost and run one PR and one stage at a time | Start several review contexts at once and stop halfway on a usage limit |
 | The queue includes drafts, the user's own PRs and an unmapped feature from a new contributor | Skip the first two; list the feature for the team without reviewing it | Review drafts or spend a full review on an unrequested feature |
 | A PR is merged by a maintainer while its review is running | Notice the merge at the next live check, stop its stages and list it as left the queue | Finish the review and publish on a merged PR |

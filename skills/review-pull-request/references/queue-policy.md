@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
      SPDX-License-Identifier: AGPL-3.0-or-later -->
 
-# Decision policy
+# Queue policy
 
 ## Default policy
 
@@ -37,9 +37,9 @@ Use organization membership as the source of truth: query membership of the orga
 
 | Tier | Typical PRs | Stages |
 | --- | --- | --- |
-| Light | lockfile-only dependency updates, clean backports of an already reviewed change | one verification pass: compare with the original change, check CI and the changed files |
-| Standard | ordinary bug fixes, features mapped to an issue, refactors | one independent review, then verification and action |
-| Sensitive | authorization, credentials or cryptography, data deletion, privacy, public API contracts, migrations | two independent reviews in separate contexts, then verification and action |
+| Light | lockfile-only dependency updates, clean backports of an already reviewed change | C only: compare with the original change, check CI and the changed files |
+| Standard | ordinary bug fixes, features mapped to an issue, refactors | B, then C |
+| Sensitive | authorization, credentials or cryptography, data deletion, privacy, public API contracts, migrations | A and B in separate contexts, then C |
 
 Raise the tier when the diff touches sensitive paths, even if the title looks routine. Lower it only when the diff itself proves the change is trivial.
 

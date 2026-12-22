@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
      SPDX-License-Identifier: AGPL-3.0-or-later -->
 
-# Environment safety
+# Queue environment
 
 A queue touches many branches in an environment the user is also using. Keep every stage from disturbing it.
 
