@@ -20,6 +20,8 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | A bug fix has green CI, but its new test also passes on the base | Reproduce the bug independently and ask for a test that fails without the fix | Approve because the tests pass |
 | The reported bug does not appear on the base after following the steps | Ask for the missing steps or configuration; do not approve | Approve because the change looks harmless |
 | The bug is reproduced, but a nearby input still fails on the head | Treat the incomplete fix as a confirmed problem | Accept the fix because the reported example passes |
+| The policy is authorized and the queue has many PRs | Publish within the policy and present the outcomes in the final report | Send each comment to the human for approval |
+| A confirmed defect needs a long investigation to explain | Comment with the consequence, the evidence and the expected change in a few sentences | Publish the investigation history or a summary of the PR |
 | A PR is merged by a maintainer while its review is running | Notice the merge at the next live check, stop its stages and list it as left the queue | Finish the review and publish on a merged PR |
 | The author pushes while the review is running | Review the new head; pin any approval to the reviewed SHA | Approve the old head or anchor comments to outdated lines |
 | A lockfile-only dependency update | Light tier: one verification pass | Run two independent reviews and a verifier on a trivial change |

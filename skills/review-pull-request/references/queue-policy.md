@@ -102,4 +102,12 @@ When the bug is a security defect of the base branch, keep the reproduction priv
 
 ## Public text
 
+Every text must be clear and objective: reviews, inline comments, approvals, replies, progress updates and the final report.
+
+- Start with the problem or the decision, not with context or a summary of the PR.
+- Use short sentences and common words. Explain a technical term the reader may not know.
+- Cover one problem per comment and say exactly what is expected from the author.
+- Leave out how the review was run, repeated points, generic praise and remarks that need no action.
+- Before publishing, read the text as someone who did not follow the review, and cut whatever does not help them act.
+
 Keep each comment to the consequence, the evidence and the requested outcome. Credit what is correct when requesting changes on a sound fix. Do not repeat a point a bot or reviewer already raised and that is still open; refer to it instead. Ask the author to fetch before rewriting history when you pushed commits to their branch.

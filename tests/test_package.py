@@ -125,6 +125,8 @@ class PackageTests(unittest.TestCase):
         report = (skill_dir / "references/queue-report.md").read_text()
         self.assertIn("needs an evaluation of its usefulness", report)
         self.assertIn("without a human review of the current head", text)
+        self.assertIn("Every text must be clear and objective", policy)
+        self.assertIn("Do not ask the human to approve each text", text)
         environment = (skill_dir / "references/queue-environment.md").read_text()
         self.assertIn("git worktree prune", environment)
         self.assertIn("blocked", environment)

@@ -49,7 +49,9 @@ Stage C publishes without asking again, within the policy:
 - **Pre-existing defects:** keep them out of the PR review. Report pre-existing security or privacy problems to the human privately and never hint at them in public text, commits or code.
 - **Decisions reserved for the human:** product questions raised by a review go to the human with a recommendation; reply to the author only after the human decides.
 
-Write public text in the project's language: plain, clear and specific.
+Do not ask the human to approve each text: the policy authorized at the start covers them, and the final report is what the human reviews. When the human asked for a run without publication, publish nothing and describe the outcomes in the report instead of sending drafts for approval one by one.
+
+Write every text in the project's language, clear and objective, as the queue policy describes under public text.
 
 ## Report
 
