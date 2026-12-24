@@ -25,6 +25,7 @@ Skip a pull request when a person other than its author has already reviewed the
 
 - Read every submitted review, not only the review decision: an approval, a change request or a review that only comments counts when it assesses the change. A lone question or a passing remark does not.
 - Compare the reviewed commit with the current head SHA, and look for author replies in both the conversation and the review threads after that review.
+- A review written as a conversation comment counts too. The reviews list does not show it, so read the conversation and compare its date with the last push. This is common when a reviewer pushed fixes and explained them in a comment, or asked for a change that is still pending.
 - Bot reviews do not count as human reviews.
 - A new commit puts the pull request back in the queue. Start from the earlier findings and check what changed since the reviewed commit. A merge of the base branch alone is not an update unless it resolved conflicts in the files the pull request changes.
 - An author reply without a new commit puts it back only when the reply disputes a finding or asks something that needs a code review; otherwise list it as awaiting the author.

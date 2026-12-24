@@ -118,6 +118,7 @@ class PackageTests(unittest.TestCase):
         self.assertIn("action_required", policy)
         self.assertIn("## Skip already reviewed pull requests", policy)
         self.assertIn("Bot reviews do not count", policy)
+        self.assertIn("A review written as a conversation comment counts too", policy)
         self.assertIn("## Set aside unplanned features from external contributors", policy)
         self.assertIn("An issue opened by the contributor is not enough", policy)
         self.assertIn("Never approve a bug fix whose bug was not reproduced", policy)
