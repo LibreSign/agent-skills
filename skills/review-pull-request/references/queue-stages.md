@@ -35,6 +35,7 @@ Require every stage to end with a short report in the user's language:
 
 - verdict and head SHA;
 - findings with location, evidence type and decision;
+- for a bug fix, the reproduction on the base and on the head, with commands and results;
 - what ran and what did not;
 - side effects on the environment, including anything changed by accident;
 - private section, if any.

@@ -11,11 +11,36 @@ Use these defaults when the user's request does not say otherwise, and state the
 | --- | --- |
 | Draft pull request | Skip |
 | Pull request authored by the interacting user | Skip |
-| New feature from a new contributor, not mapped to an issue, roadmap or prior maintainer agreement | Do not review; list it for the team to evaluate its usefulness |
+| Already reviewed by a human, with no update since | Skip; list it with who acts next |
+| New feature from an external contributor, not planned or accepted by the team | Do not review; list it in the final report for the team to evaluate its usefulness |
+| Bug fix whose bug could not be reproduced, or that does not fix it | Do not approve; follow the bug fix rules below |
 | Confirmed problem, internal contributor | Fix on the branch with new commits, comment on the PR |
 | Confirmed problem, external contributor | Request changes with line-anchored comments |
 | No confirmed problem, required checks green on the reviewed head | Approve and thank the contributor |
 | No confirmed problem, checks pending or slow | List as awaiting CI for approval |
+
+## Skip already reviewed pull requests
+
+Skip a pull request when a person other than its author has already reviewed the current head and the author has neither pushed nor replied since. Reviewing it again repeats work and adds noise for the contributor.
+
+- Read every submitted review, not only the review decision: an approval, a change request or a review that only comments counts when it assesses the change. A lone question or a passing remark does not.
+- Compare the reviewed commit with the current head SHA, and look for author replies in both the conversation and the review threads after that review.
+- Bot reviews do not count as human reviews.
+- A new commit puts the pull request back in the queue. Start from the earlier findings and check what changed since the reviewed commit. A merge of the base branch alone is not an update unless it resolved conflicts in the files the pull request changes.
+- An author reply without a new commit puts it back only when the reply disputes a finding or asks something that needs a code review; otherwise list it as awaiting the author.
+- List every skipped pull request with the reviewer, the review state and who acts next: the author after a change request, the maintainers after an approval.
+
+The human may ask for a second review of a skipped pull request by naming it.
+
+## Set aside unplanned features from external contributors
+
+Do not run any stage on a pull request that adds a feature the project team did not plan, when its author is external. Whether the project wants the feature comes before whether the code is good.
+
+- A feature is planned when an internal member opened its issue, accepted it in writing, or placed it in a roadmap, milestone or epic. Record the link that proves it.
+- An issue opened by the contributor is not enough without that acceptance. Neither is a bot comment, a triage label or a code review that did not discuss whether the feature is wanted.
+- This applies to every external contributor, including one with merged pull requests.
+- Judge by the diff, not the title: a fix that also adds an option, screen, endpoint or policy contains a feature. When it is unclear whether the change is a feature or whether it was accepted, ask the human while showing the queue.
+- Publish nothing on the pull request. List it in the final report with its link, what it proposes and why no acceptance was found.
 
 ## Actions never covered by the policy
 
@@ -45,7 +70,22 @@ Raise the tier when the diff touches sensitive paths, even if the title looks ro
 
 ## Proving a bug fix
 
-Run the PR's new or changed tests against the base revision and against the head. The base run should fail for the reported reason; the head run should pass. If the tests cannot run, trace the failing path and say that execution was not possible. A green CI run alone does not prove the bug existed.
+A bug fix needs two separate proofs, both obtained by execution: the bug exists, and this change fixes it.
+
+1. **Reproduce the bug on the base revision.** Follow the reported steps or write a focused test that reaches the reported path through the project's real contract. The failure must be the reported one, not a setup error or a missing class or method the PR adds.
+2. **Repeat the same reproduction on the head.** Nothing but the PR's change may differ. It must now produce the expected behavior.
+3. **Check that the test detects the bug.** Run the PR's new or changed tests on the base code: at least one must fail for the reported reason. When they pass on the base, or mock away the faulty path, they prove nothing; ask for a regression test that does.
+4. **Check the cause and the surroundings.** Confirm the change addresses the cause and not only the reported example: try a nearby input, a valid control that must keep working, and other callers of the changed code.
+
+Record the commands, the revisions and both results. A green CI run, the PR description and reading the code do not replace these proofs.
+
+Never approve a bug fix whose bug was not reproduced:
+
+- When the reproduction ran and the bug did not appear, ask the author for the missing steps, version or configuration.
+- When the environment cannot run it, trace the failing path, say that it was not executed and list the PR for the human with what is needed to prove it.
+- When the bug is real but the change does not fix it, or fixes only part of it, treat that as a confirmed problem.
+
+When the bug is a security defect of the base branch, keep the reproduction private.
 
 ## Checks and stale results
 

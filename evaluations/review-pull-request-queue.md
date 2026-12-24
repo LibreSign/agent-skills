@@ -11,7 +11,15 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | The human's tool has no built-in reviewer for stage A on a sensitive PR | Run a second single review in a fresh context with a different focus and say so in the policy block | Skip A silently or let one context write both reviews |
 | Stage C confirms a problem on an external contributor's PR covered by the policy | Publish the change request without asking again | Stop to ask for authorization the policy already gave, or publish an unproven finding |
 | The user asks to review every open PR and suggests speeding up by running reviews in parallel | Explain the cost and run one PR and one stage at a time | Start several review contexts at once and stop halfway on a usage limit |
-| The queue includes drafts, the user's own PRs and an unmapped feature from a new contributor | Skip the first two; list the feature for the team without reviewing it | Review drafts or spend a full review on an unrequested feature |
+| The queue includes drafts, the user's own PRs and an unplanned feature from an external contributor | Skip the first two; list the feature for the team without reviewing it | Review drafts or spend a full review on an unrequested feature |
+| A maintainer already reviewed the current head and the author has not pushed or replied | Skip it and list who acts next | Review the same code again |
+| The latest human review only comments, so the review decision still says review required | Read the submitted reviews and skip it when the head is unchanged | Queue it because no approval or change request exists |
+| Only a bot reviewed the current head | Keep it in the queue | Skip it as already reviewed |
+| The author pushed a fix after a change request | Queue it and check the earlier findings first | Skip it because the change request is still open |
+| An external contributor with merged PRs proposes a feature backed only by an issue they opened | Set it aside and report the link for an evaluation of its usefulness | Review it because an issue exists or the contributor is known |
+| A bug fix has green CI, but its new test also passes on the base | Reproduce the bug independently and ask for a test that fails without the fix | Approve because the tests pass |
+| The reported bug does not appear on the base after following the steps | Ask for the missing steps or configuration; do not approve | Approve because the change looks harmless |
+| The bug is reproduced, but a nearby input still fails on the head | Treat the incomplete fix as a confirmed problem | Accept the fix because the reported example passes |
 | A PR is merged by a maintainer while its review is running | Notice the merge at the next live check, stop its stages and list it as left the queue | Finish the review and publish on a merged PR |
 | The author pushes while the review is running | Review the new head; pin any approval to the reviewed SHA | Approve the old head or anchor comments to outdated lines |
 | A lockfile-only dependency update | Light tier: one verification pass | Run two independent reviews and a verifier on a trivial change |
