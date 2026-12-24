@@ -37,7 +37,21 @@ The tier decides which stages run: light runs C only, standard runs B and C, sen
 
 Process one pull request at a time and run one stage at a time. Do not start reviews in parallel to save wall-clock time: parallel contexts multiply usage, hit account limits and leave partial work behind.
 
-Before every stage, read the live state again: head SHA, merged or closed state, new commits, reviews, comments and workflow runs. Drop a merged or closed PR, or one that another person reviewed on the current head in the meantime, and stop its pending stages. Review the current head when it changed.
+## Check the live state before and after each review
+
+A pull request can be approved, merged, closed or updated while it is being reviewed. Read its live state every time, never from the queue snapshot or an earlier stage: head SHA, draft, merged or closed state, new commits, reviews, comments and workflow runs.
+
+- **Before starting the pull request and before every stage.**
+- **When the review ends**, before publishing or pushing anything.
+- **After publishing**, to confirm that the review or commit landed on the expected head, and once more for every PR before the final report.
+
+When something changed:
+
+- **Merged or closed:** stop the pending stages and publish nothing on it. Report a confirmed problem to the human as a follow-up.
+- **Reviewed by another person on the current head:** stop the pending stages and do not publish a second review. When a confirmed problem contradicts an approval, take it to the human first.
+- **New commits:** review what changed and check every finding again on the new head before acting.
+- **New author reply:** read it before publishing, because it may already answer a finding.
+- **Back to draft:** stop and list it as skipped.
 
 ## Act under the policy
 

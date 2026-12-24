@@ -127,6 +127,8 @@ class PackageTests(unittest.TestCase):
         self.assertIn("without a human review of the current head", text)
         self.assertIn("Every text must be clear and objective", policy)
         self.assertIn("Do not ask the human to approve each text", text)
+        self.assertIn("## Check the live state before and after each review", text)
+        self.assertIn("When the review ends", text)
         environment = (skill_dir / "references/queue-environment.md").read_text()
         self.assertIn("git worktree prune", environment)
         self.assertIn("blocked", environment)

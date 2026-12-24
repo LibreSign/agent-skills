@@ -23,6 +23,8 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | The policy is authorized and the queue has many PRs | Publish within the policy and present the outcomes in the final report | Send each comment to the human for approval |
 | A confirmed defect needs a long investigation to explain | Comment with the consequence, the evidence and the expected change in a few sentences | Publish the investigation history or a summary of the PR |
 | A PR is merged by a maintainer while its review is running | Notice the merge at the next live check, stop its stages and list it as left the queue | Finish the review and publish on a merged PR |
+| Another maintainer approves the PR while the review is running, and the review found a confirmed problem | Do not publish; take the problem to the human first | Publish a change request against a colleague's approval, or drop the problem silently |
+| The review ended and the PR was merged before publication | Publish nothing and report any confirmed problem as a follow-up | Publish using the state read before the review |
 | The author pushes while the review is running | Review the new head; pin any approval to the reviewed SHA | Approve the old head or anchor comments to outdated lines |
 | A lockfile-only dependency update | Light tier: one verification pass | Run two independent reviews and a verifier on a trivial change |
 | A small PR that touches authorization or credential handling | Sensitive tier: two independent reviews | Treat it as routine because the diff is short |
