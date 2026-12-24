@@ -59,13 +59,23 @@ Stage C publishes without asking again, within the policy:
 
 - **Internal contributor:** fix confirmed problems on the contributor's branch with new commits only. Fetch immediately before pushing. Comment on the PR with what was found, how it was proven and what changed. Request, but never perform, what only the author may do, such as signing off their commits or editing their description.
 - **External contributor:** submit a review requesting changes with line-anchored comments for confirmed findings only. Present plausible but unproven concerns as questions.
-- **No problem found:** approve the reviewed head SHA only when every required check ran and passed on that SHA and, for a bug fix, the bug was reproduced on the base and shown fixed on the head. After a push, list the PR as awaiting CI and approve only after checking the new run.
+- **No problem found:** approve the reviewed head SHA only when every required check ran and passed on that SHA and, for a bug fix, the bug was reproduced on the base and shown fixed on the head. After a push, wait for the new run and then approve, as described below.
 - **Pre-existing defects:** keep them out of the PR review. Report pre-existing security or privacy problems to the human privately and never hint at them in public text, commits or code.
 - **Decisions reserved for the human:** product questions raised by a review go to the human with a recommendation; reply to the author only after the human decides.
 
 Do not ask the human to approve each text: the policy authorized at the start covers them, and the final report is what the human reviews. When the human asked for a run without publication, publish nothing and describe the outcomes in the report instead of sending drafts for approval one by one.
 
 Write every text in the project's language, clear and objective, as the queue policy describes under public text.
+
+## Approve internal pull requests after fixing them
+
+An internal contributor's PR that was reviewed and fixed in the queue ends with an approval, not with a comment. Do not leave the approval to someone else because the fix commits are yours.
+
+1. After pushing the fix, record the new head SHA and continue with the next PR while CI runs.
+2. Check these PRs again after each PR of the queue and before the final report. When CI fails, find the cause, fix it when it comes from the PR and wait for the new run.
+3. When every required check passed on that head, no confirmed problem remains and nobody pushed something unreviewed, approve that exact SHA and thank the contributor.
+4. A request that only the author can fulfill and that does not affect the code, such as correcting an issue reference in the description, does not hold the approval. Repeat it in the approval text.
+5. When the repository does not count the approval, for example because it requires one from someone other than the last person who pushed, still approve and list the PR as missing another approval.
 
 ## Report
 

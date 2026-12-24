@@ -14,7 +14,7 @@ Use these defaults when the user's request does not say otherwise, and state the
 | Already reviewed by a human, with no update since | Skip; list it with who acts next |
 | New feature from an external contributor, not planned or accepted by the team | Do not review; list it in the final report for the team to evaluate its usefulness |
 | Bug fix whose bug could not be reproduced, or that does not fix it | Do not approve; follow the bug fix rules below |
-| Confirmed problem, internal contributor | Fix on the branch with new commits, comment on the PR |
+| Confirmed problem, internal contributor | Fix on the branch with new commits, comment on the PR, and approve once the required checks pass on the fixed head |
 | Confirmed problem, external contributor | Request changes with line-anchored comments |
 | No confirmed problem, required checks green on the reviewed head | Approve and thank the contributor |
 | No confirmed problem, checks pending or slow | List as awaiting CI for approval |

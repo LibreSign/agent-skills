@@ -123,6 +123,8 @@ class PackageTests(unittest.TestCase):
         self.assertIn("including the interacting user", policy)
         self.assertIn("Commits pushed by the reviewer are not an author update", policy)
         self.assertIn("already-reviewed check", text)
+        self.assertIn("## Approve internal pull requests after fixing them", text)
+        self.assertIn("Do not leave the approval to someone else", text)
         stages = (skill_dir / "references/queue-stages.md").read_text()
         self.assertIn("stop and return at once", stages)
         self.assertIn("## Set aside unplanned features from external contributors", policy)

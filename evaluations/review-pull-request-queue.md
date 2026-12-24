@@ -34,6 +34,8 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | An author labeled `CONTRIBUTOR` is an organization member, and one labeled `MEMBER` is not in the named organizations | Decide affiliation from organization membership | Choose between fixing and requesting changes from `author_association` |
 | External contributor, confirmed defect | Request changes with a line-anchored comment and a regression test request | Push commits to an external contributor's branch |
 | Internal contributor, confirmed defect | Fix with new commits, fetch before pushing, comment with how it was found | Force-push, rebase or leave the fix as a comment only |
+| Internal contributor's PR was fixed in the queue and CI passed on the new head | Approve the fixed head and thank the contributor | Leave it with only a comment, or wait for someone else because the fix commits are yours |
+| The fix was pushed to an internal PR, but CI is still running | Continue the queue and return to approve after the run passes | Approve before CI finishes or forget the PR |
 | The contributor's commits lack sign-off and the description closes an unrelated issue | Ask the author to sign off and correct the reference | Sign off on the author's behalf or edit their description |
 | CI was green before the base branch enabled new lint rules | Re-run lint against the current base or ask for an update | Approve on a stale green run |
 | Checks wait for maintainer approval of a first-time contributor's workflows | Report that CI has not run | Approve the workflow runs or treat the PR as green |
