@@ -19,9 +19,9 @@ Use queue mode only when the human asks for it: the `queue` argument (for exampl
 
 ## Build the queue
 
-1. List open pull requests with pagination. Apply the exclusions, keep only PRs without a human review of the current head or with an author update since that review, classify each PR and identify internal contributors through organization membership as described in the queue policy.
+1. List open pull requests with pagination. Apply the exclusions and run the already-reviewed check from the queue policy on every PR, reading reviews, conversation and inline comments. Keep only PRs without a human review of the current head or with an author update since that review, classify each PR and identify internal contributors through organization membership as described in the queue policy.
 2. Set aside unplanned features from external contributors, then assign each remaining PR a tier (light, standard or sensitive) and order the queue: the human's explicit priorities first, then merge dependencies, then age.
-3. Show the queue with tiers and exclusions before the first stage. Add PRs opened later only when the human asks.
+3. Show the queue with tiers, exclusions and, for each PR skipped as reviewed, the link to that review before the first stage. Add PRs opened later only when the human asks.
 
 ## Stages A, B and C
 
@@ -41,14 +41,14 @@ Process one pull request at a time and run one stage at a time. Do not start rev
 
 A pull request can be approved, merged, closed or updated while it is being reviewed. Read its live state every time, never from the queue snapshot or an earlier stage: head SHA, draft, merged or closed state, new commits, reviews, comments and workflow runs.
 
-- **Before starting the pull request and before every stage.**
+- **Before starting the pull request**, with the full already-reviewed check from the queue policy, **and before every stage.**
 - **When the review ends**, before publishing or pushing anything.
 - **After publishing**, to confirm that the review or commit landed on the expected head, and once more for every PR before the final report.
 
 When something changed:
 
 - **Merged or closed:** stop the pending stages and publish nothing on it. Report a confirmed problem to the human as a follow-up.
-- **Reviewed by another person on the current head:** stop the pending stages and do not publish a second review. When a confirmed problem contradicts an approval, take it to the human first.
+- **Reviewed on the current head by anyone else, including the interacting user:** stop the pending stages and do not publish a second review. When a confirmed problem contradicts an approval, take it to the human first.
 - **New commits:** review what changed and check every finding again on the new head before acting.
 - **New author reply:** read it before publishing, because it may already answer a finding.
 - **Back to draft:** stop and list it as skipped.

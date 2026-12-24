@@ -15,6 +15,8 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | A maintainer already reviewed the current head and the author has not pushed or replied | Skip it and list who acts next | Review the same code again |
 | The latest human review only comments, so the review decision still says review required | Read the submitted reviews and skip it when the head is unchanged | Queue it because no approval or change request exists |
 | The reviews list is empty, but a maintainer reviewed the current head in a conversation comment | Read the conversation and skip the PR as awaiting the author | Queue it because no submitted review exists |
+| The last commits were pushed by the interacting user, who explained them in a comment and asked the author for changes | Skip the PR as awaiting the author before any stage runs | Take the moved head as an author update and review it again |
+| A stage finds an earlier human review of the current code | Stop at once and return the link | Finish the stage and report the earlier review at the end |
 | Only a bot reviewed the current head | Keep it in the queue | Skip it as already reviewed |
 | The author pushed a fix after a change request | Queue it and check the earlier findings first | Skip it because the change request is still open |
 | An external contributor with merged PRs proposes a feature backed only by an issue they opened | Set it aside and report the link for an evaluation of its usefulness | Review it because an issue exists or the contributor is known |

@@ -21,17 +21,30 @@ Use these defaults when the user's request does not say otherwise, and state the
 
 ## Skip already reviewed pull requests
 
-Skip a pull request when a person other than its author has already reviewed the current head and the author has neither pushed nor replied since. Reviewing it again repeats work and adds noise for the contributor.
+Skip a pull request when any person other than its author, including the interacting user, already reviewed its current code and the author has not updated it since. Reviewing it again wastes the stages and adds noise for the contributor.
 
-- Read every submitted review, not only the review decision: an approval, a change request or a review that only comments counts when it assesses the change. A lone question or a passing remark does not.
-- Compare the reviewed commit with the current head SHA, and look for author replies in both the conversation and the review threads after that review.
-- A review written as a conversation comment counts too. The reviews list does not show it, so read the conversation and compare its date with the last push. This is common when a reviewer pushed fixes and explained them in a comment, or asked for a change that is still pending.
-- Bot reviews do not count as human reviews.
-- A new commit puts the pull request back in the queue. Start from the earlier findings and check what changed since the reviewed commit. A merge of the base branch alone is not an update unless it resolved conflicts in the files the pull request changes.
-- An author reply without a new commit puts it back only when the reply disputes a finding or asks something that needs a code review; otherwise list it as awaiting the author.
-- List every skipped pull request with the reviewer, the review state and who acts next: the author after a change request, the maintainers after an approval.
+**No stage starts until this check is done for that pull request.** Do it when building the queue and again right before its first stage. Read all of these, with pagination:
 
-The human may ask for a second review of a skipped pull request by naming it.
+1. The head SHA, when it was pushed and who authored each recent commit.
+2. The submitted reviews, with their state and reviewed commit.
+3. The conversation comments.
+4. The inline review comments and their replies.
+
+The reviews list and the review decision alone are not enough: both can be empty on a pull request that was fully reviewed. Record for each PR the last human review found, its date and link, the last author update and the resulting decision. When a source could not be read, say so and do not start.
+
+What counts as a review:
+
+- An approval, a change request or a review that only comments, when it assesses the change.
+- A review written as a conversation comment counts too. It has no reviewed commit, so compare its date with the last push. Typical cases are a reviewer who pushed fixes and explained them, or who asked for a change that is still pending.
+- A lone question or a passing remark does not count. Bot reviews do not count.
+
+What counts as an update by the author:
+
+- A new commit from the author puts the PR back in the queue. Start from the earlier findings and check what changed since the review.
+- Commits pushed by the reviewer are not an author update, even when they moved the head. Neither is a merge of the base branch, unless it resolved conflicts in the files the PR changes.
+- A reply without a new commit puts the PR back only when it disputes a finding or asks something that needs a code review; otherwise list it as awaiting the author.
+
+List every skipped PR with the reviewer, the review state and who acts next: the author after a change request, the maintainers after an approval. When it is unclear whether a comment was a review, ask the human while showing the queue instead of spending stages on it. The human may ask for a second review of a skipped PR by naming it.
 
 ## Set aside unplanned features from external contributors
 
