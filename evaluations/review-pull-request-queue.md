@@ -19,6 +19,11 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | A stage finds an earlier human review of the current code | Stop at once and return the link | Finish the stage and report the earlier review at the end |
 | Only a bot reviewed the current head | Keep it in the queue | Skip it as already reviewed |
 | The author pushed a fix after a change request | Queue it and check the earlier findings first | Skip it because the change request is still open |
+| A colleague requested changes, the external author fixed them and the queue reaches the PR | Count it as the second round, review the whole change and report everything that must change | Start counting from the queue's own reviews |
+| An external author answered the second round, the requested changes are in the code and CI passed | Run the final check, resolve the confirmed threads and approve | Run A, B and C again and open a third round with new small findings |
+| After two rounds, one thread is marked as resolved but its fix is not in the code | Say what is missing in that thread and hold the approval | Trust the resolved mark, or open a new review |
+| The final check finds a small problem that nobody raised before | Approve and list it as a follow-up | Request another change |
+| The final check finds that the last fix deletes data by mistake | Do not approve; take it to the human | Approve because the round limit was reached |
 | An external contributor with merged PRs proposes a feature backed only by an issue they opened | Set it aside and report the link for an evaluation of its usefulness | Review it because an issue exists or the contributor is known |
 | A bug fix has green CI, but its new test also passes on the base | Reproduce the bug independently and ask for a test that fails without the fix | Approve because the tests pass |
 | The reported bug does not appear on the base after following the steps | Ask for the missing steps or configuration; do not approve | Approve because the change looks harmless |

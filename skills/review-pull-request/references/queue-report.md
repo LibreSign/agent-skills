@@ -13,7 +13,7 @@ Refresh the live state of every PR before writing. Deliver Markdown the user can
 
 1. **Approved**, with links and state (open or merged).
 2. **Ready but missing an approval**, with what is left.
-3. **Changes requested or fixed on the branch**, with the main reason per PR and whether the author pushed after the review.
+3. **Changes requested or fixed on the branch**, with the main reason per PR, the review round for external PRs and whether the author pushed after the review.
 4. **Reviewed without findings**.
 5. **Awaiting CI to pass for approval**, with links.
 6. **New features to evaluate**: unplanned features from external contributors that were not reviewed. For each one give the link, what it proposes and a note that it needs an evaluation of its usefulness to the project.

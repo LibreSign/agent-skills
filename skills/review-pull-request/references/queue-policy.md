@@ -16,6 +16,7 @@ Use these defaults when the user's request does not say otherwise, and state the
 | Bug fix whose bug could not be reproduced, or that does not fix it | Do not approve; follow the bug fix rules below |
 | Confirmed problem, internal contributor | Fix on the branch with new commits, comment on the PR, and approve once the required checks pass on the fixed head |
 | Confirmed problem, external contributor | Request changes with line-anchored comments |
+| External contributor updated the PR after two review rounds | Final check only; approve when the requested changes, the threads and the checks are right |
 | No confirmed problem, required checks green on the reviewed head | Approve and thank the contributor |
 | No confirmed problem, checks pending or slow | List as awaiting CI for approval |
 
@@ -45,6 +46,34 @@ What counts as an update by the author:
 - A reply without a new commit puts the PR back only when it disputes a finding or asks something that needs a code review; otherwise list it as awaiting the author.
 
 List every skipped PR with the reviewer, the review state and who acts next: the author after a change request, the maintainers after an approval. When it is unclear whether a comment was a review, ask the human while showing the queue instead of spending stages on it. The human may ask for a second review of a skipped PR by naming it.
+
+## Limit external pull requests to two review rounds
+
+A pull request from an external contributor gets at most two review rounds. After the author answers the second one, run a final check and approve when everything is right, instead of looking for new findings.
+
+A round is a human review that asks the author for changes. Rounds by any human reviewer count, including those from before the queue. Reviews of the same head by several people are one round. Bot reviews, approvals, lone questions and follow-up replies in an open thread do not count. Record the number of rounds and their links when building the queue.
+
+| Rounds so far | What to do after the author updates the PR |
+| --- | --- |
+| None | First round: full review for its tier |
+| One | Second round: check the earlier findings, then review the whole change once more and report everything that must change, because it is the last round |
+| Two or more | Final check only, in stage C |
+
+The final check confirms, on the current head:
+
+1. Every requested change is really in the code, not only marked as resolved or answered. Resolve the threads whose fix you confirmed.
+2. The commits pushed since the last round do only what was asked and break nothing. For a bug fix, the reproduction passes again.
+3. Every required check ran and passed on that head.
+4. No other reviewer's change request is still pending.
+
+Then act on the result:
+
+- **Everything is right:** approve that exact SHA and thank the contributor.
+- **A requested change is missing or incomplete:** say what is missing in its existing thread and hold the approval. This is not a new round.
+- **A smaller problem that nobody raised before:** do not publish it and do not hold the approval. List it as a follow-up in the final report.
+- **A serious new problem**, such as a security defect, data loss, a feature that stopped working or a fix that does not fix the bug: do not approve. Take it to the human, who decides whether to ask for another change.
+
+Do not open a third round unless the human asks for it on that pull request. The limit does not apply to internal contributors: their PRs are fixed on the branch and approved in the same pass.
 
 ## Set aside unplanned features from external contributors
 
