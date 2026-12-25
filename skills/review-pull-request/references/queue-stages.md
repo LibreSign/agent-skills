@@ -25,7 +25,7 @@ C can receive a short request like this one, in the human's language, followed b
 
 - The reviews that ran, verbatim, labeled A and B.
 - The authorized policy and the contributor's affiliation.
-- For an external PR, the review rounds so far, with links, and whether this is the second round or the final check.
+- For an external PR, the reviews so far, with links, and whether this is the first round, the last round or the final check.
 - What was already executed, so the verifier checks the code path instead of repeating measurements.
 - A confidentiality list: topics that must not appear in public text, commits or code, even indirectly.
 - Decisions reserved for the user, so they are reported instead of applied.
