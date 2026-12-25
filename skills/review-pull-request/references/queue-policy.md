@@ -106,7 +106,15 @@ These are never covered by the policy and need a separate express request:
 
 ## Identify internal contributors
 
-Use organization membership as the source of truth: query membership of the organizations the user names, or the repository owner's organizations by default. Do not rely on `author_association`: a `CONTRIBUTOR` label can belong to a member, and a `MEMBER` label does not tell which organization granted it. Report the identification method and any member whose status could not be read. Treat bots by their actual purpose: a dependency bot is reviewed as a light-tier PR; a bot commit inside a human PR counts toward the human PR's DCO and history checks.
+Internal means a person who works on the project as part of the maintaining team. Membership in the repository's organization alone does not make someone internal: organizations also add community contributors as ordinary members.
+
+1. Use the people, team or company organization the human names as the team.
+2. When the human named none, look for evidence of the role: membership in a maintainer or staff team, or write, maintain or admin permission on the repository. A read-only organization member outside those teams is external.
+3. Show the resulting list of internal contributors with the policy block, before the first stage. When the evidence is missing or contradictory for someone, ask the human and treat that person as external until the answer.
+
+Do not rely on `author_association`: `MEMBER` only says that the person belongs to the organization, and a team member can appear as `CONTRIBUTOR`. Never publish who belongs to a private team. The same definition decides who counts as another internal reviewer and whose acceptance makes a feature planned.
+
+Treat bots by their actual purpose: a dependency bot is reviewed as a light-tier PR; a bot commit inside a human PR counts toward the human PR's DCO and history checks.
 
 ## Classify and tier
 

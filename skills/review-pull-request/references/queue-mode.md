@@ -19,7 +19,7 @@ Use queue mode only when the human asks for it: the `queue` argument (for exampl
 
 ## Build the queue
 
-1. List open pull requests with pagination. Apply the exclusions and run the already-reviewed check from the queue policy on every PR, reading reviews, conversation and inline comments. Keep only PRs without a human review of the current head or with an author update since that review, classify each PR, identify internal contributors through organization membership and count the rounds the interacting user did on external PRs, and who else reviewed them, as described in the queue policy.
+1. List open pull requests with pagination. Apply the exclusions and run the already-reviewed check from the queue policy on every PR, reading reviews, conversation and inline comments. Keep only PRs without a human review of the current head or with an author update since that review, classify each PR, identify internal contributors and count the rounds the interacting user did on external PRs, and who else reviewed them, as described in the queue policy.
 2. Set aside unplanned features from external contributors, then assign each remaining PR a tier (light, standard or sensitive) and order the queue: the human's explicit priorities first, then merge dependencies, then age.
 3. Show the queue with tiers, exclusions and, for each PR skipped as reviewed, the link to that review before the first stage. Add PRs opened later only when the human asks.
 

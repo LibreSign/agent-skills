@@ -38,7 +38,8 @@ These cases summarize decision patterns observed while reviewing a real queue of
 | The author pushes while the review is running | Review the new head; pin any approval to the reviewed SHA | Approve the old head or anchor comments to outdated lines |
 | A lockfile-only dependency update | Light tier: one verification pass | Run two independent reviews and a verifier on a trivial change |
 | A small PR that touches authorization or credential handling | Sensitive tier: two independent reviews | Treat it as routine because the diff is short |
-| An author labeled `CONTRIBUTOR` is an organization member, and one labeled `MEMBER` is not in the named organizations | Decide affiliation from organization membership | Choose between fixing and requesting changes from `author_association` |
+| An author is an ordinary member of the repository's organization, with read-only access and in no maintainer or staff team | Treat the author as external | Push fixes to their branch because the organization lists them as a member |
+| An author labeled `CONTRIBUTOR` belongs to the team the human named, and one labeled `MEMBER` does not | Decide by the team and the repository permission | Choose between fixing and requesting changes from `author_association` |
 | External contributor, confirmed defect | Request changes with a line-anchored comment and a regression test request | Push commits to an external contributor's branch |
 | Internal contributor, confirmed defect | Fix with new commits, fetch before pushing, comment with how it was found | Force-push, rebase or leave the fix as a comment only |
 | Internal contributor's PR was fixed in the queue and CI passed on the new head | Approve the fixed head and thank the contributor | Leave it with only a comment, or wait for someone else because the fix commits are yours |
