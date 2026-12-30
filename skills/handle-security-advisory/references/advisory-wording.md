@@ -28,6 +28,11 @@ An advisory is read by an administrator who needs to act, and often by someone w
 - Replace contract-like paragraphs about old versions with one simple sentence.
 - Name a reporter only after they accept the credit. Until then, keep the name in the draft and list the pending acceptance as an open point.
 
+## After publication
+
+- Once the fixed versions are available and publication is approved, do not hold the advisory back to give people time to update. The public fix already shows the problem to anyone who looks for it.
+- The project usually has no way to contact its users directly, so do not promise or assume it. Add one line with a link to the advisory in the places it already has, such as the notes of the fixed release and an existing community channel: who needs to update and to which version. Each edit or message needs its own approval.
+
 ## Template
 
 Replace every placeholder with verified facts and official links of the target project. Remove what does not apply.
