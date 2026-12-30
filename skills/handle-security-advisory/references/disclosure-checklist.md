@@ -7,6 +7,8 @@ Use this checklist when drafting a public security advisory, evaluating publicat
 
 ## Evidence and wording
 
+For the sections, the tone and a template of the public text, use the [advisory wording model](advisory-wording.md).
+
 - Name the affected product/component and the vulnerability class. Describe exploit prerequisites (network, authentication, role, configuration, user interaction) and actual impact without minimizing severity.
 - Separate a reporter's demonstrated result, maintainers' independent verification, code-only inference on other release lines, and untested possibilities. Avoid saying an exploit or integration test was reproduced on a version when only source code was inspected.
 - Preserve the underlying restricted report, evidence, attribution, and technical audit trail. Public descriptions can link to code changes and regression tests without distributing a weaponized payload against still-unpatched installations. Do not erase evidence to improve public relations.
